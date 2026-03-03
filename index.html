@@ -1,0 +1,1366 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Fit Life with Chamindu — Personal Trainer</title>
+  <meta name="description" content="Elite 24-hour personal training in Colombo. Weight loss, strength, and body transformations with Fit Life with Chamindu." />
+
+  <style>
+    :root{
+      /* Poster-adapted palette (deep black + aggressive red + warm bronze highlight) */
+      --bg: #0B0B0B;
+      --panel: #111111;
+      --panel2:#0F0F0F;
+      --text: #FFFFFF;
+      --muted:#BFBFBF;
+
+      --red-1:#8B0000; /* dark crimson */
+      --red-2:#FF1E1E; /* aggressive red */
+      --red-3:#FF2A2A; /* glow red */
+
+      --bronze:#C89B5A; /* warm highlight */
+      --line: rgba(255,255,255,.08);
+
+      --shadow: 0 18px 60px rgba(0,0,0,.65);
+      --radius: 18px;
+
+      --banner-h: 40px;
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans", "Liberation Sans", sans-serif;
+      color:var(--text);
+      background: radial-gradient(1200px 800px at 70% -10%, rgba(255,30,30,.18), transparent 60%),
+                  radial-gradient(900px 600px at 20% 0%, rgba(139,0,0,.18), transparent 55%),
+                  var(--bg);
+      overflow-x:hidden;
+
+      /* Fixed promo banner spacing */
+      padding-top: var(--banner-h);
+    }
+
+    /* ---------- Custom scroll bar ---------- */
+    /* Firefox */
+    html{scrollbar-width: thin; scrollbar-color: rgba(255,30,30,.65) rgba(0,0,0,.35)}
+    /* Chromium / Safari */
+    ::-webkit-scrollbar{width: 10px}
+    ::-webkit-scrollbar-track{background: rgba(0,0,0,.35)}
+    ::-webkit-scrollbar-thumb{background: rgba(255,30,30,.55); border-radius: 999px; border:2px solid rgba(0,0,0,.35)}
+    ::-webkit-scrollbar-thumb:hover{background: rgba(255,30,30,.75)}
+
+    /* ---------- Custom cursor ---------- */
+    body{cursor:none}
+    a, button, input, select, textarea{cursor:none}
+    .cursor, .cursor-dot{
+      position:fixed;
+      left:0; top:0;
+      pointer-events:none;
+      z-index:9999;
+      transform: translate(-50%, -50%);
+      opacity: 0;
+      transition: opacity .25s ease;
+    }
+    .cursor{
+      width: 34px; height: 34px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,30,30,.55);
+      box-shadow: 0 0 24px rgba(255,30,30,.18);
+      backdrop-filter: blur(6px);
+      background: rgba(0,0,0,.18);
+    }
+    .cursor-dot{
+      width: 7px; height: 7px;
+      border-radius: 999px;
+      background: rgba(255,30,30,.9);
+      box-shadow: 0 0 18px rgba(255,30,30,.35);
+    }
+    .cursor.is-visible, .cursor-dot.is-visible{opacity: 1}
+    .cursor.is-down{transform: translate(-50%, -50%) scale(.86)}
+    .cursor.is-link{border-color: rgba(200,155,90,.85)}
+    .cursor-dot.is-link{background: rgba(200,155,90,.95)}
+
+    /* Disable custom cursor on touch devices */
+    @media (pointer: coarse){
+      body, a, button, input, select, textarea{cursor:auto}
+      .cursor, .cursor-dot{display:none}
+    }
+
+    /* ---------- Top offer banner ---------- */
+    .top-banner{
+      position:fixed;
+      top:0; left:0; right:0;
+      height: var(--banner-h);
+      z-index: 80;
+      border-bottom:1px solid rgba(255,255,255,.06);
+      background: linear-gradient(90deg, rgba(139,0,0,.92), rgba(255,30,30,.86));
+      box-shadow: 0 12px 40px rgba(0,0,0,.55);
+      overflow:hidden;
+    }
+    .marquee{
+      height:100%;
+      display:flex;
+      align-items:center;
+      white-space: nowrap;
+    }
+    .marquee span{
+      display:inline-block;
+      font-weight: 900;
+      letter-spacing: .02em;
+      text-transform: uppercase;
+      animation: marquee-ltr 16s linear infinite;
+    }
+    @keyframes marquee-ltr{
+      0%{transform: translateX(-110%)}
+      100%{transform: translateX(110%)}
+    }
+
+    /* ---------- Utility ---------- */
+    .container{width:min(1120px, 92vw); margin:0 auto;}
+    .pill{
+      display:inline-flex; gap:.55rem; align-items:center;
+      padding:.5rem .85rem; border:1px solid rgba(255,30,30,.35);
+      border-radius:999px; background:rgba(0,0,0,.35);
+      backdrop-filter: blur(10px);
+      color:var(--muted);
+      font-size:.9rem;
+    }
+    .glow-line{
+      height:1px; width:100%;
+      background: linear-gradient(90deg, transparent, rgba(255,30,30,.5), transparent);
+      opacity:.9;
+    }
+    .section{padding:88px 0;}
+    .section h2{
+      font-size: clamp(1.8rem, 2.8vw, 2.4rem);
+      margin:0 0 14px;
+      letter-spacing:-.02em;
+    }
+    .section p.lead{
+      margin:0 0 26px; color:var(--muted); line-height:1.7; max-width:72ch;
+    }
+    .badge{
+      display:inline-flex; align-items:center; gap:.45rem;
+      padding:.35rem .65rem;
+      border:1px solid rgba(255,255,255,.1);
+      border-radius:999px;
+      background:rgba(17,17,17,.6);
+      color:var(--muted);
+      font-size:.85rem;
+    }
+    .card{
+      background: linear-gradient(180deg, rgba(17,17,17,.85), rgba(11,11,11,.9));
+      border:1px solid rgba(255,255,255,.08);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    /* ---------- Nav ---------- */
+    .nav{
+      position:sticky; top: var(--banner-h); z-index:50;
+      background: rgba(11,11,11,.55);
+      border-bottom:1px solid rgba(255,255,255,.06);
+      backdrop-filter: blur(14px);
+    }
+    .nav-inner{
+      display:flex; align-items:center; justify-content:space-between;
+      padding:14px 0;
+      gap:14px;
+    }
+    .brand{
+      display:flex; align-items:center; gap:.8rem; text-decoration:none; color:var(--text);
+    }
+    .mark{
+      width:38px; height:38px; border-radius:12px;
+      background: radial-gradient(10px 10px at 30% 30%, rgba(255,255,255,.25), transparent 60%),
+                  linear-gradient(135deg, var(--red-1), var(--red-2));
+      box-shadow: 0 0 0 1px rgba(255,30,30,.25), 0 12px 30px rgba(255,30,30,.18);
+      position:relative;
+      overflow:hidden;
+    }
+    .mark:after{
+      content:"";
+      position:absolute; inset:-40%;
+      background: conic-gradient(from 180deg, transparent, rgba(255,255,255,.14), transparent);
+      animation: spin 5.5s linear infinite;
+    }
+    @keyframes spin{to{transform:rotate(360deg)}}
+    .brand strong{font-weight:800; letter-spacing:-.02em}
+    .brand span{display:block; color:var(--muted); font-size:.82rem; margin-top:2px}
+
+    .nav-links{
+      display:flex; gap:18px; align-items:center;
+    }
+    .nav-links a{
+      color:var(--muted); text-decoration:none; font-size:.95rem;
+      padding:8px 10px; border-radius:10px;
+      transition: all .18s ease;
+    }
+    .nav-links a:hover{
+      color:var(--text);
+      background: rgba(255,30,30,.08);
+      box-shadow: 0 0 0 1px rgba(255,30,30,.18);
+    }
+
+    .nav-ctas{display:flex; gap:10px; align-items:center}
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center; gap:.6rem;
+      padding:11px 14px;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,.12);
+      background: rgba(17,17,17,.55);
+      color: var(--text);
+      text-decoration:none;
+      font-weight:700;
+      letter-spacing:.01em;
+      transition: transform .16s ease, box-shadow .16s ease, background .16s ease, border-color .16s ease;
+      cursor:pointer;
+      user-select:none;
+      white-space:nowrap;
+    }
+    .btn:hover{transform: translateY(-1px); border-color: rgba(255,30,30,.35)}
+    .btn:active{transform: translateY(0px) scale(.99)}
+    .btn-primary{
+      border-color: rgba(255,30,30,.45);
+      background: linear-gradient(135deg, rgba(139,0,0,.95), rgba(255,30,30,.92));
+      box-shadow: 0 10px 34px rgba(255,30,30,.22), 0 0 0 1px rgba(255,30,30,.25) inset;
+      position:relative;
+      overflow:hidden;
+    }
+    .btn-primary:before{
+      content:"";
+      position:absolute; inset:-70% -60%;
+      background: radial-gradient(circle at 30% 30%, rgba(255,255,255,.22), transparent 55%);
+      transform: rotate(12deg);
+      opacity:.9;
+    }
+    .btn-primary:hover{
+      box-shadow: 0 14px 46px rgba(255,30,30,.30), 0 0 0 1px rgba(255,30,30,.35) inset;
+    }
+    .btn-outline{
+      background: rgba(0,0,0,.25);
+      border-color: rgba(255,30,30,.35);
+      color: var(--text);
+    }
+    .btn-outline:hover{
+      background: rgba(255,30,30,.08);
+      box-shadow: 0 0 0 1px rgba(255,30,30,.25), 0 10px 34px rgba(255,30,30,.12);
+    }
+
+    /* ---------- Hero ---------- */
+    .hero{
+      position:relative;
+      padding: 78px 0 62px;
+      overflow:hidden;
+      border-bottom:1px solid rgba(255,255,255,.06);
+    }
+    #particles{
+      position:absolute; inset:0; z-index:0;
+      width:100%; height:100%;
+    }
+    .hero:before{
+      content:"";
+      position:absolute; inset:-10% -10%;
+      background:
+        radial-gradient(900px 560px at 70% 35%, rgba(255,30,30,.22), transparent 60%),
+        radial-gradient(700px 500px at 20% 40%, rgba(139,0,0,.22), transparent 60%),
+        linear-gradient(180deg, rgba(255,30,30,.06), transparent 55%);
+      z-index:0;
+    }
+
+    .hero-grid{
+      position:relative; z-index:1;
+      display:grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 26px;
+      align-items:center;
+    }
+    .hero h1{
+      font-size: clamp(2.4rem, 4.8vw, 4.1rem);
+      line-height:1.02;
+      margin:14px 0 10px;
+      letter-spacing:-.03em;
+      text-transform: none;
+    }
+    .hero .sub{
+      color:var(--muted);
+      font-size: 1.05rem;
+      line-height: 1.7;
+      max-width: 62ch;
+      margin: 0 0 22px;
+    }
+    .hero .cta-row{display:flex; flex-wrap:wrap; gap:12px; align-items:center}
+    .hero .meta{
+      display:flex; flex-wrap:wrap; gap:10px; margin-top:18px;
+    }
+    .hero-right{
+  position:relative;
+  padding: 20px;
+}
+    .hero-card{
+  padding: 22px;
+  border-radius: 22px;
+  border: 1px solid rgba(255,30,30,.18);
+  background:
+    linear-gradient(180deg, rgba(0,0,0,.12), rgba(0,0,0,.70)),
+    radial-gradient(420px 300px at 70% 20%, rgba(255,30,30,.20), transparent 60%),
+    url('Hero.jpg');
+  background-size: cover;
+  background-position: center;
+  box-shadow: 0 22px 70px rgba(0,0,0,.66);
+  position:relative;
+  overflow:hidden;
+
+  /* NEW: makes the hero image visibly larger */
+  min-height: 520px;
+}
+    .hero-card:after{
+      content:"";
+      position:absolute; inset:-1px;
+      background: linear-gradient(135deg, rgba(255,30,30,.18), transparent 40%, rgba(200,155,90,.12));
+      pointer-events:none;
+      mix-blend-mode: screen;
+      opacity:.85;
+    }
+    .stat-grid{
+      display:grid; grid-template-columns: 1fr 1fr;
+      gap:12px;
+      margin-top:auto;
+    }
+    .stat{
+      padding: 14px;
+      border-radius: 16px;
+      background: rgba(0,0,0,.35);
+      border: 1px solid rgba(255,255,255,.08);
+    }
+    .stat .k{
+      font-weight:900;
+      font-size: 1.35rem;
+      letter-spacing:-.02em;
+      margin-bottom:4px;
+      display:flex; gap:.35rem; align-items:baseline;
+    }
+    .stat .k em{
+      font-style:normal;
+      color: var(--bronze);
+      font-weight:900;
+      font-size: .95rem;
+      opacity:.95;
+    }
+    .stat .v{color:var(--muted); font-size:.92rem}
+
+    /* ---------- Sections Layout ---------- */
+    .grid-3{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+    .grid-2{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      align-items:start;
+    }
+
+    /* Services */
+    .service{
+      padding: 18px;
+      border-radius: 18px;
+      position:relative;
+      overflow:hidden;
+      transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+    }
+    .service:before{
+      content:"";
+      position:absolute; inset:-60% -60%;
+      background: radial-gradient(circle at 30% 30%, rgba(255,30,30,.18), transparent 55%);
+      opacity:.35;
+      transform: rotate(10deg);
+      pointer-events:none;
+    }
+    .service:hover{
+      transform: translateY(-2px);
+      border-color: rgba(255,30,30,.28);
+      box-shadow: 0 20px 70px rgba(0,0,0,.7), 0 0 0 1px rgba(255,30,30,.18);
+    }
+    .icon{
+      width:42px; height:42px; border-radius: 14px;
+      background: linear-gradient(135deg, rgba(139,0,0,.9), rgba(255,30,30,.78));
+      box-shadow: 0 10px 28px rgba(255,30,30,.18);
+      display:grid; place-items:center;
+      margin-bottom:12px;
+      border:1px solid rgba(255,30,30,.28);
+    }
+    .service h3{
+      margin:0 0 8px;
+      font-size: 1.1rem;
+      letter-spacing:-.01em;
+    }
+    .service p{margin:0; color:var(--muted); line-height:1.65; font-size:.95rem}
+
+    /* Testimonials */
+    .testi-wrap{position:relative; overflow:hidden}
+    .testi{
+      padding: 22px;
+      border-radius: 22px;
+      border: 1px solid rgba(255,255,255,.08);
+      background:
+        radial-gradient(380px 220px at 20% 0%, rgba(255,30,30,.14), transparent 65%),
+        linear-gradient(180deg, rgba(17,17,17,.8), rgba(11,11,11,.9));
+    }
+    .quote{
+      font-size: 1.06rem;
+      line-height: 1.7;
+      color: rgba(255,255,255,.92);
+      margin:0 0 12px;
+    }
+    .quote:before{
+      content:"“";
+      color: rgba(255,30,30,.8);
+      font-weight:900;
+      font-size: 2.6rem;
+      line-height:0;
+      position:relative;
+      top: 14px;
+      margin-right: 8px;
+    }
+    .by{
+      display:flex; align-items:center; justify-content:space-between; gap:12px;
+      color: var(--muted);
+      font-size:.92rem;
+    }
+    .dots{
+      display:flex; gap:8px; justify-content:center; margin-top:14px;
+    }
+    .dot{
+      width:9px; height:9px; border-radius:999px;
+      background: rgba(255,255,255,.18);
+      border:1px solid rgba(255,255,255,.06);
+      cursor:pointer;
+    }
+    .dot.active{
+      background: rgba(255,30,30,.8);
+      box-shadow: 0 0 22px rgba(255,30,30,.35);
+      border-color: rgba(255,30,30,.35);
+    }
+
+    /* Gallery */
+    .gallery{
+      display:grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 12px;
+    }
+    .ph{
+      border-radius: 18px;
+      border:1px solid rgba(255,255,255,.08);
+      background:
+        radial-gradient(240px 200px at 20% 15%, rgba(255,30,30,.18), transparent 60%),
+        linear-gradient(180deg, rgba(17,17,17,.85), rgba(11,11,11,.92));
+      min-height: 180px;
+      position:relative;
+      overflow:hidden;
+      display:flex;
+      align-items:flex-end;
+      padding: 14px;
+      box-shadow: var(--shadow);
+    }
+    /* --- Gallery images --- */
+.ph{
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* dark overlay so text stays readable */
+.ph::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background: linear-gradient(to top, rgba(0,0,0,.78), rgba(0,0,0,.18));
+  pointer-events:none;
+  z-index:0;
+}
+
+/* keep text above overlay */
+.ph > div{
+  position: relative;
+  z-index: 1;
+}
+
+/* set images per card */
+.ph1{ background-image: url("before-after.jpg"); }
+.ph2{ background-image: url("strength.jpg"); }
+.ph3{ background-image: url("fatloss.jpg"); }
+.ph4{ background-image: url("coachmode.jpg"); }
+    .ph span{
+      font-weight:800;
+      letter-spacing:-.01em;
+      font-size:.95rem;
+    }
+    .ph small{display:block; color:var(--muted); margin-top:4px; font-size:.86rem}
+    .ph:after{
+      content:"";
+      position:absolute; inset:-40% -40%;
+      background: conic-gradient(from 180deg, transparent, rgba(255,30,30,.18), transparent);
+      opacity:.35;
+      animation: spin 9s linear infinite;
+      pointer-events:none;
+    }
+    .ph1{grid-column: span 5}
+    .ph2{grid-column: span 7}
+    .ph3{grid-column: span 7}
+    .ph4{grid-column: span 5}
+
+    /* About / Contact */
+    .about-card{padding: 22px; border-radius: 22px}
+
+    /* About portrait */
+    .coach-row{display:flex; gap:16px; align-items:center; margin-bottom:14px; flex-wrap:wrap}
+    .portrait{
+      width: 96px; height: 96px;
+      border-radius: 28px;
+      object-fit: cover;
+      border: 1px solid rgba(255,30,30,.25);
+      box-shadow: 0 16px 55px rgba(0,0,0,.65), 0 0 0 1px rgba(255,30,30,.18) inset;
+    }
+    .about-card h3{margin:0 0 10px}
+    .about-card p{margin:0; color:var(--muted); line-height:1.75}
+    .list{
+      margin: 14px 0 0; padding:0; list-style:none;
+      display:grid; gap:10px;
+    }
+    .list li{
+      display:flex; gap:10px; align-items:flex-start;
+      padding: 12px 12px;
+      border-radius: 16px;
+      border:1px solid rgba(255,255,255,.08);
+      background: rgba(0,0,0,.28);
+    }
+    .tick{
+      width:22px; height:22px; border-radius: 8px;
+      background: rgba(255,30,30,.16);
+      border:1px solid rgba(255,30,30,.26);
+      display:grid; place-items:center; flex:0 0 auto;
+      box-shadow: 0 10px 24px rgba(255,30,30,.12);
+    }
+
+    /* Contact strip */
+    .contact-strip{
+      padding: 26px;
+      border-radius: 24px;
+      border: 1px solid rgba(255,30,30,.22);
+      background:
+        radial-gradient(520px 260px at 70% 15%, rgba(255,30,30,.28), transparent 60%),
+        linear-gradient(135deg, rgba(139,0,0,.5), rgba(0,0,0,.35));
+      box-shadow: 0 24px 86px rgba(0,0,0,.75);
+      position:relative;
+      overflow:hidden;
+    }
+    .contact-strip:after{
+      content:"";
+      position:absolute; inset:-1px;
+      background: linear-gradient(135deg, rgba(255,30,30,.22), transparent 40%, rgba(200,155,90,.14));
+      opacity:.9;
+      pointer-events:none;
+      mix-blend-mode: screen;
+    }
+    .contact-grid{
+      display:grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap: 18px;
+      align-items:center;
+      position:relative;
+      z-index:1;
+    }
+    .contact-grid h2{margin:0 0 10px}
+    .contact-grid p{margin:0; color:rgba(255,255,255,.86); line-height:1.7}
+    .contact-actions{display:flex; flex-wrap:wrap; gap:10px; justify-content:flex-end}
+
+    /* Form */
+    form{
+      display:grid;
+      gap: 12px;
+      padding: 22px;
+      border-radius: 22px;
+      border: 1px solid rgba(255,255,255,.08);
+      background: linear-gradient(180deg, rgba(17,17,17,.82), rgba(11,11,11,.92));
+      box-shadow: var(--shadow);
+    }
+    label{font-size:.9rem; color:var(--muted)}
+    input, select, textarea{
+      width:100%;
+      padding: 12px 12px;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,.10);
+      background: rgba(0,0,0,.35);
+      color: var(--text);
+      outline:none;
+      transition: border-color .16s ease, box-shadow .16s ease;
+    }
+    input:focus, select:focus, textarea:focus{
+      border-color: rgba(255,30,30,.40);
+      box-shadow: 0 0 0 4px rgba(255,30,30,.12);
+    }
+    textarea{min-height: 90px; resize: vertical}
+
+    .form-row{display:grid; grid-template-columns:1fr 1fr; gap:12px}
+    .small-note{color:var(--muted); font-size:.85rem; line-height:1.6; margin:0}
+
+    /* Footer */
+    footer{
+      padding: 34px 0;
+      border-top: 1px solid rgba(255,255,255,.06);
+      color: var(--muted);
+    }
+    .foot{
+      display:flex; flex-wrap:wrap; gap:12px; align-items:center; justify-content:space-between;
+    }
+    .foot a{color:var(--muted); text-decoration:none}
+    .foot a:hover{color:var(--text)}
+
+    /* WhatsApp Floating Button */
+    .float-wa{
+      position:fixed; right:18px; bottom:18px;
+      z-index:60;
+      width:56px; height:56px;
+      border-radius: 18px;
+      display:grid; place-items:center;
+      text-decoration:none;
+      background: linear-gradient(135deg, rgba(139,0,0,.95), rgba(255,30,30,.92));
+      border:1px solid rgba(255,30,30,.45);
+      box-shadow: 0 16px 50px rgba(255,30,30,.22), 0 0 0 1px rgba(255,30,30,.25) inset;
+      transition: transform .16s ease, box-shadow .16s ease;
+    }
+    .float-wa:hover{transform: translateY(-2px); box-shadow: 0 20px 62px rgba(255,30,30,.30), 0 0 0 1px rgba(255,30,30,.35) inset;}
+    .float-wa span{display:none}
+
+    /* Responsive */
+    @media (max-width: 920px){
+      .hero-grid{grid-template-columns: 1fr; gap: 18px}
+      .grid-3{grid-template-columns:1fr}
+      .grid-2{grid-template-columns:1fr}
+      .contact-grid{grid-template-columns:1fr}
+      .contact-actions{justify-content:flex-start}
+      .gallery{grid-template-columns: repeat(6, 1fr)}
+      .ph1,.ph2,.ph3,.ph4{grid-column: span 6}
+      .nav-links{display:none}
+      .form-row{grid-template-columns:1fr}
+    }
+    /* ---------- Extra Mobile Responsiveness ---------- */
+
+/* Map iframe must be responsive */
+iframe{
+  max-width: 100%;
+}
+
+/* Small tablets/large phones */
+@media (max-width: 680px){
+  :root{ --banner-h: 44px; } /* a touch taller for readability */
+
+  .container{ width: min(1120px, 92vw); }
+
+  .section{ padding: 64px 0; }
+  .hero{ padding: 56px 0 44px; }
+
+  .nav-inner{
+    padding: 12px 0;
+    gap: 10px;
+  }
+
+  /* Keep brand from squishing badly */
+  .brand span{ display:none; }
+
+  /* Make CTA buttons wrap nicely */
+  .nav-ctas{
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+  .nav-ctas .btn{
+    padding: 10px 12px;
+    border-radius: 12px;
+  }
+
+  .hero .cta-row{
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .hero .cta-row .btn{
+    width: 100%;
+    justify-content: center;
+  }
+
+  .hero .meta{
+    gap: 8px;
+  }
+
+  /* Bigger hero image but scaled for phones */
+  .hero-right{ padding: 0; }
+  .hero-card{
+    min-height: 420px; /* still big on mobile */
+  }
+
+  .stat-grid{
+    grid-template-columns: 1fr; /* stack stats */
+  }
+
+  .gallery{ gap: 10px; }
+  .ph{ min-height: 160px; }
+
+  /* Contact buttons should stack full width */
+  .contact-actions{
+    justify-content: flex-start;
+  }
+  .contact-actions .btn{
+    width: 100%;
+    justify-content: center;
+  }
+
+  /* Make the map container not look cramped */
+  .card[style*="Map Placeholder"]{
+    padding: 14px !important;
+  }
+}
+
+/* Very small phones */
+@media (max-width: 420px){
+  .hero h1{ font-size: 2.1rem; }
+  .pill{ font-size: .85rem; padding: .45rem .75rem; }
+  .hero-card{ min-height: 380px; }
+}
+
+    /* Reduced motion */
+    @media (prefers-reduced-motion: reduce){
+      html{scroll-behavior:auto}
+      .mark:after, .ph:after{animation:none}
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Top offer banner -->
+  <div class="top-banner" role="status" aria-label="Special offer">
+    <div class="marquee">
+      <span>🔥 SPECIAL OFFER — FIRST CONSULTATION FREE • LIMITED SLOTS THIS WEEK • MESSAGE NOW ON WHATSAPP 🔥</span>
+    </div>
+  </div>
+
+  <header class="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="#top" aria-label="Fit Life with Chamindu">
+        <div class="mark" aria-hidden="true"></div>
+        <div>
+          <strong>Fit Life with Chamindu</strong>
+          <span>Personal Trainer • Colombo</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#services">Services</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="nav-ctas">
+        <a class="btn btn-outline" href="tel:+94710509253" aria-label="Call Chamindu">📞 Call</a>
+        <a class="btn btn-primary" href="#contact" aria-label="Book a session">🔥 Book</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero">
+      <canvas id="particles" aria-hidden="true"></canvas>
+
+      <div class="container hero-grid">
+        <div>
+          <div class="pill">⭐ 5.0 • 24 reviews <span style="opacity:.6">•</span> 🕒 Open 24 Hours</div>
+          <h1>Built Different.</h1>
+          <p class="sub">
+            Elite 24-hour personal training in <strong>Colombo 00500</strong>.
+            Weight loss, strength, and body transformations—structured, challenging, and sustainable.
+          </p>
+
+          <div class="cta-row">
+            <a class="btn btn-primary" href="#contact">🔥 Start Your Transformation</a>
+            <a class="btn btn-outline" id="waHero" href="#" rel="noopener">💬 Message on WhatsApp</a>
+          </div>
+
+          <div class="meta" aria-label="Highlights">
+            <span class="badge">📍 Colombo 00500</span>
+            <span class="badge">🏋️ Weight Loss</span>
+            <span class="badge">💪 Strength</span>
+            <span class="badge">⚡ Accountability</span>
+          </div>
+        </div>
+
+        <aside class="hero-right">
+          <div class="hero-card">
+            <div class="glow-line" style="margin-bottom:14px;"></div>
+            <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:12px;">
+              <div>
+                <div style="font-weight:900; font-size:1.15rem; letter-spacing:-.01em;"></div>
+                <div style="color:var(--muted); margin-top:6px; line-height:1.55;">
+                  
+                </div>
+              </div>
+              <div class="badge" style="border-color: rgba(200,155,90,.25); color: rgba(255,255,255,.9);">
+                <span style="color:var(--bronze); font-weight:900;">PRO</span> Coaching
+              </div>
+            </div>
+
+            <div class="stat-grid" style="margin-top:200px;">
+              <div class="stat">
+                <div class="k">24/7 <em>Access</em></div>
+                <div class="v">Flexible sessions to fit your schedule</div>
+              </div>
+              <div class="stat">
+                <div class="k">5.0 <em>Rated</em></div>
+                <div class="v">Trusted by clients in Colombo</div>
+              </div>
+              <div class="stat">
+                <div class="k">Goal <em>Driven</em></div>
+                <div class="v">Weight loss, strength, recomposition</div>
+              </div>
+              <div class="stat">
+                <div class="k">Real <em>Results</em></div>
+                <div class="v">Structured, progressive training</div>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="services" class="section">
+      <div class="container">
+        <h2>Programs Built for Results</h2>
+        <p class="lead">
+          Choose your goal. Train with discipline. Track progress. Get the transformation.
+          No fluff—just a premium, high-performance coaching experience.
+        </p>
+
+        <div class="grid-3">
+          <div class="card service">
+            <div class="icon" aria-hidden="true">🔥</div>
+            <h3>Weight Loss Transformations</h3>
+            <p>Fat loss-focused training with progressive intensity and accountability that keeps you consistent.</p>
+          </div>
+
+          <div class="card service">
+            <div class="icon" aria-hidden="true">💪</div>
+            <h3>Strength & Muscle Building</h3>
+            <p>Structured strength programming to build muscle, power, and confidence with proper form.</p>
+          </div>
+
+          <div class="card service">
+            <div class="icon" aria-hidden="true">⚡</div>
+            <h3>Body Recomposition</h3>
+            <p>Lose fat and build shape. A balanced plan tailored to your lifestyle and performance level.</p>
+          </div>
+
+          <div class="card service">
+            <div class="icon" aria-hidden="true">🧠</div>
+            <h3>Personalized Training Plans</h3>
+            <p>Custom programming based on your goals, schedule, and current fitness level.</p>
+          </div>
+
+          <div class="card service">
+            <div class="icon" aria-hidden="true">🕒</div>
+            <h3>24-Hour Flexible Sessions</h3>
+            <p>Train early, late, or anytime—your schedule shouldn’t block your transformation.</p>
+          </div>
+
+          <div class="card service">
+            <div class="icon" aria-hidden="true">🏁</div>
+            <h3>Beginner to Advanced Coaching</h3>
+            <p>Whether you’re starting fresh or leveling up—your plan adapts as you progress.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- REVIEWS -->
+    <section id="reviews" class="section" style="padding-top:10px;">
+      <div class="container">
+        <div class="glow-line"></div>
+        <div style="height:26px"></div>
+
+        <h2>5.0 Rated by Clients</h2>
+        <p class="lead">Real words. Real results. Here’s what clients say after training with Chamindu.</p>
+
+        <div class="testi-wrap">
+          <div class="testi card" id="testimonialCard" aria-live="polite"></div>
+          <div class="dots" id="dots" aria-label="Testimonial navigation"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GALLERY -->
+    <section id="gallery" class="section">
+      <div class="container">
+        <h2>Training & Transformation Vibes</h2>
+        <p class="lead">
+          Drop your photos/videos here later. This layout is ready for action shots, before/after cards, and reels.
+        </p>
+
+        <div class="gallery">
+          <div class="ph ph1">
+            <div>
+              <span>Before → After</span>
+              <small>Transformation grid placeholder</small>
+            </div>
+          </div>
+          <div class="ph ph2">
+            <div>
+              <span>Strength Session</span>
+              <small>Training photo/video placeholder</small>
+            </div>
+          </div>
+          <div class="ph ph3">
+            <div>
+              <span>Fat Loss Program</span>
+              <small>Client journey placeholder</small>
+            </div>
+          </div>
+          <div class="ph ph4">
+            <div>
+              <span>Coach Mode</span>
+              <small>Brand poster-style visual</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT + FORM -->
+    <section id="about" class="section" style="padding-top:20px;">
+      <div class="container grid-2">
+        <div class="about-card card">
+          <div class="coach-row">
+            <img class="portrait" src="Portrait.jpg" alt="Portrait of Chamindu" loading="lazy" />
+            <div>
+              <h2 style="margin:0;">Meet Your Coach</h2>
+              <div class="badge" style="margin-top:8px;">🏋️ Personal Trainer • Colombo</div>
+            </div>
+          </div>
+          <p class="lead" style="margin-bottom:14px;">
+            Chamindu is a results-driven transformation coach helping clients in Colombo build stronger bodies,
+            lose fat, and gain confidence through disciplined, structured training programs.
+          </p>
+
+          <ul class="list">
+            <li>
+              <div class="tick" aria-hidden="true">✓</div>
+              <div>
+                <div style="font-weight:800;">Structured sessions that push you—without overwhelming you</div>
+                <div style="color:var(--muted); margin-top:4px; line-height:1.6;">Progressive plans that evolve with your body.</div>
+              </div>
+            </li>
+            <li>
+              <div class="tick" aria-hidden="true">✓</div>
+              <div>
+                <div style="font-weight:800;">Motivation + accountability every step</div>
+                <div style="color:var(--muted); margin-top:4px; line-height:1.6;">You’ll show up because the system works.</div>
+              </div>
+            </li>
+            <li>
+              <div class="tick" aria-hidden="true">✓</div>
+              <div>
+                <div style="font-weight:800;">Weight loss, strength, and total fitness guidance</div>
+                <div style="color:var(--muted); margin-top:4px; line-height:1.6;">Beginner to advanced—always professional.</div>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <div id="contact">
+          <div class="contact-strip">
+            <div class="contact-grid">
+              <div>
+                <h2>Ready to Level Up?</h2>
+                <p>
+                  📍 Colombo 00500 • 🕒 Open 24 hours<br/>
+                  📞 <strong>071 050 9253</strong> • 📱 Instagram: <strong>@fitlifewithchamindu</strong>
+                </p>
+              </div>
+              <div class="contact-actions">
+                <a class="btn btn-outline" href="tel:+94710509253">📞 Call Now</a>
+                <a class="btn btn-primary" id="waContact" href="#" rel="noopener">💬 WhatsApp</a>
+                <a class="btn btn-outline" id="igLink" href="#" rel="noopener">📸 Instagram</a>
+              </div>
+            </div>
+          </div>
+
+          <div style="height:14px"></div>
+
+          <form id="leadForm">
+            <div style="display:flex; justify-content:space-between; gap:10px; align-items:baseline;">
+              <div>
+                <div style="font-weight:900; font-size:1.15rem; letter-spacing:-.01em;">Book Your Free Consultation</div>
+                <p class="small-note">Fill this in and we’ll open WhatsApp with your message ready to send.</p>
+              </div>
+              <span class="badge">No excuses.</span>
+            </div>
+
+            <div class="form-row">
+              <div>
+                <label for="name">Name</label>
+                <input id="name" name="name" placeholder="Your name" required />
+              </div>
+              <div>
+                <label for="phone">Phone</label>
+                <input id="phone" name="phone" placeholder="07X XXX XXXX" inputmode="tel" required />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div>
+                <label for="goal">Fitness Goal</label>
+                <select id="goal" name="goal" required>
+                  <option value="" disabled selected>Select your goal</option>
+                  <option>Weight loss / fat loss</option>
+                  <option>Strength & muscle building</option>
+                  <option>Body recomposition</option>
+                  <option>General fitness</option>
+                </select>
+              </div>
+              <div>
+                <label for="time">Preferred Training Time</label>
+                <select id="time" name="time" required>
+                  <option value="" disabled selected>Select a time</option>
+                  <option>Early morning</option>
+                  <option>Morning</option>
+                  <option>Afternoon</option>
+                  <option>Evening</option>
+                  <option>Late night</option>
+                  <option>Anytime (24 hours)</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label for="note">Anything we should know?</label>
+              <textarea id="note" name="note" placeholder="Injuries, experience level, target weight, deadlines, etc."></textarea>
+            </div>
+
+            <button class="btn btn-primary" type="submit">🔥 Send on WhatsApp</button>
+          </form>
+
+          <div style="height:14px"></div>
+
+          <div class="card" style="padding:16px; border-radius:22px;">
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;">
+              <div>
+                <div style="font-weight:900;">Map Placeholder</div>
+                <div style="color:var(--muted); margin-top:4px; line-height:1.6;">
+                  <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15844.158445217283!2d79.8627821108958!3d6.885858892823364!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ae25bd1e3957c5f%3A0xcb102ae7bd88bef5!2sColombo%2000500!5e0!3m2!1sen!2slk!4v1772541039411!5m2!1sen!2slk" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+              </div>
+              <div class="badge">VVJG+HG Colombo</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="container foot">
+        <div>© <span id="year"></span> Fit Life with Chamindu • Colombo</div>
+        <div style="display:flex; gap:14px; flex-wrap:wrap;">
+          <a href="#services">Services</a>
+          <a href="#reviews">Reviews</a>
+          <a href="#gallery">Gallery</a>
+          <a href="#contact">Contact</a>
+        </div>
+        <div>
+          Designed by <a href="https://www.chamodz.com" target="_blank" rel="noopener">chamodz</a>.
+        </div>
+      </div>
+    </footer>
+
+    <!-- WhatsApp floating -->
+    <a class="float-wa" id="waFloat" href="#" aria-label="WhatsApp">
+      <!-- simple chat icon -->
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M12 22a10 10 0 0 1-4.31-.98L2 22l1.04-5.46A10 10 0 1 1 12 22Z" stroke="rgba(255,255,255,.9)" stroke-width="1.7" stroke-linejoin="round"/>
+        <path d="M8.7 8.9c.2-.48.4-.5.7-.5h.6c.18 0 .43.06.65.46.22.4.75 1.3.82 1.4.07.1.12.24.02.4-.1.17-.15.27-.3.42-.14.15-.3.34-.43.45-.14.12-.28.25-.12.52.16.27.7 1.16 1.5 1.88 1.04.94 1.92 1.23 2.2 1.37.27.13.42.11.57-.07.15-.18.66-.77.84-1.03.18-.26.35-.22.6-.13.25.1 1.58.74 1.85.87.27.13.45.2.52.3.06.1.06.6-.14 1.18-.2.58-1.16 1.12-1.6 1.2-.43.07-.99.1-1.6-.1-.37-.12-.85-.28-1.46-.55-2.56-1.1-4.23-3.68-4.35-3.85-.12-.17-1.03-1.38-1.03-2.64s.66-1.88.9-2.14Z" fill="rgba(255,255,255,.9)"/>
+      </svg>
+      <span>WhatsApp</span>
+    </a>
+  </main>
+
+  <!-- Custom cursor elements -->
+  <div class="cursor" id="cursor" aria-hidden="true"></div>
+  <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+
+  <script>
+    // ====== CONFIG (edit these) ======
+    const PHONE_E164 = "94710509253";          // Sri Lanka phone in E.164 without + (WhatsApp expects digits)
+    const INSTAGRAM_URL = "https://instagram.com/"; // replace with exact profile link when you have it
+
+    // ====== Helper: open WhatsApp with message ======
+    function openWhatsApp(message) {
+      const encoded = encodeURIComponent(message);
+      const url = `https://wa.me/${PHONE_E164}?text=${encoded}`;
+      window.open(url, "_blank", "noopener,noreferrer");
+    }
+
+    // Wire CTA links
+    const waHero = document.getElementById("waHero");
+    const waContact = document.getElementById("waContact");
+    const waFloat = document.getElementById("waFloat");
+    const igLink = document.getElementById("igLink");
+
+    igLink.href = INSTAGRAM_URL;
+
+    const defaultMsg =
+      "Hi Chamindu! I want to start training with Fit Life with Chamindu. My goal is _______. When can I book my first session?";
+
+    [waHero, waContact, waFloat].forEach(el => {
+      el.addEventListener("click", (e) => {
+        e.preventDefault();
+        openWhatsApp(defaultMsg);
+      });
+    });
+
+    // Lead form -> WhatsApp message
+    document.getElementById("leadForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("name").value.trim();
+      const phone = document.getElementById("phone").value.trim();
+      const goal = document.getElementById("goal").value;
+      const time = document.getElementById("time").value;
+      const note = document.getElementById("note").value.trim();
+
+      const msg =
+`Hi Chamindu! I'm ${name}.
+Phone: ${phone}
+Goal: ${goal}
+Preferred time: ${time}
+Notes: ${note || "—"}
+
+I’d like to book my free consultation and start my transformation.`;
+
+      openWhatsApp(msg);
+    });
+
+    // Year
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // ===== Testimonials slider =====
+    const testimonials = [
+      {
+        quote: "I’ve been training with Chamindu for months and the results have been amazing. Every session is well-structured, challenging, and never overwhelming.",
+        name: "Anjana Dilshan",
+        meta: "Client review • 5★"
+      },
+      {
+        quote: "One of the best decisions I’ve ever made. Visible changes within weeks and incredible weight loss results. Workouts are serious and effective.",
+        name: "Chamathvi Kawya",
+        meta: "Client review • 5★"
+      },
+      {
+        quote: "Highly recommend! Knowledgeable, friendly, and always keeps you motivated. Whether your goal is weight loss or strength, he’s the right guide.",
+        name: "Santhila Devin",
+        meta: "Client review • 5★"
+      }
+    ];
+
+    const card = document.getElementById("testimonialCard");
+    const dots = document.getElementById("dots");
+    let index = 0;
+    let timer = null;
+
+    function renderTestimonial(i) {
+      const t = testimonials[i];
+      card.innerHTML = `
+        <p class="quote">${t.quote}</p>
+        <div class="by">
+          <div><strong style="color:rgba(255,255,255,.92)">${t.name}</strong><div style="margin-top:4px;">${t.meta}</div></div>
+          <div class="badge">⭐ 5.0</div>
+        </div>
+      `;
+
+      [...dots.children].forEach((d, di) => d.classList.toggle("active", di === i));
+    }
+
+    function buildDots(){
+      dots.innerHTML = "";
+      testimonials.forEach((_, i) => {
+        const d = document.createElement("button");
+        d.className = "dot" + (i === 0 ? " active" : "");
+        d.type = "button";
+        d.setAttribute("aria-label", `Show testimonial ${i+1}`);
+        d.addEventListener("click", () => {
+          index = i;
+          renderTestimonial(index);
+          restartTimer();
+        });
+        dots.appendChild(d);
+      });
+    }
+
+    function restartTimer(){
+      if (timer) clearInterval(timer);
+      timer = setInterval(() => {
+        index = (index + 1) % testimonials.length;
+        renderTestimonial(index);
+      }, 5200);
+    }
+
+    buildDots();
+    renderTestimonial(index);
+    restartTimer();
+
+    // ===== Particle canvas (subtle red sparks like poster) =====
+    const canvas = document.getElementById("particles");
+    const ctx = canvas.getContext("2d", { alpha: true });
+
+    let w, h, dpr;
+    function resize(){
+      dpr = Math.max(1, Math.min(2, window.devicePixelRatio || 1));
+      w = canvas.clientWidth;
+      h = canvas.clientHeight;
+      canvas.width = Math.floor(w * dpr);
+      canvas.height = Math.floor(h * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    const sparks = [];
+    const SPARK_COUNT = 70;
+
+    function rand(min, max){ return Math.random() * (max - min) + min; }
+
+    function makeSpark(){
+      const side = Math.random() < 0.5 ? "top" : "left";
+      return {
+        x: side === "top" ? rand(0, w) : -10,
+        y: side === "top" ? -10 : rand(0, h),
+        r: rand(0.6, 1.6),
+        vx: rand(0.2, 1.1),
+        vy: rand(0.35, 1.45),
+        a: rand(0.18, 0.5),
+        life: rand(220, 520),
+        hue: rand(0, 10) // reds
+      };
+    }
+
+    function initSparks(){
+      sparks.length = 0;
+      for (let i=0;i<SPARK_COUNT;i++){
+        const s = makeSpark();
+        s.x = rand(0, w);
+        s.y = rand(0, h);
+        sparks.push(s);
+      }
+    }
+
+    function draw(){
+      ctx.clearRect(0,0,w,h);
+
+      // soft vignette
+      const grad = ctx.createRadialGradient(w*0.65, h*0.25, 0, w*0.65, h*0.25, Math.max(w,h)*0.8);
+      grad.addColorStop(0, "rgba(255,30,30,0.08)");
+      grad.addColorStop(1, "rgba(0,0,0,0)");
+      ctx.fillStyle = grad;
+      ctx.fillRect(0,0,w,h);
+
+      for (const s of sparks){
+        s.x += s.vx;
+        s.y += s.vy;
+        s.life -= 1;
+
+        // wrap
+        if (s.x > w + 20 || s.y > h + 20 || s.life <= 0){
+          const ns = makeSpark();
+          s.x = ns.x; s.y = ns.y; s.r = ns.r; s.vx = ns.vx; s.vy = ns.vy; s.a = ns.a; s.life = ns.life; s.hue = ns.hue;
+        }
+
+        // draw spark
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.r, 0, Math.PI*2);
+        ctx.fillStyle = `rgba(255,30,30,${s.a})`;
+        ctx.fill();
+
+        // faint trail
+        ctx.beginPath();
+        ctx.moveTo(s.x, s.y);
+        ctx.lineTo(s.x - s.vx*6, s.y - s.vy*6);
+        ctx.strokeStyle = `rgba(139,0,0,${s.a*0.35})`;
+        ctx.lineWidth = 1;
+        ctx.stroke();
+      }
+
+      requestAnimationFrame(draw);
+    }
+
+    // handle resize
+    const ro = new ResizeObserver(() => {
+      resize();
+      initSparks();
+    });
+    ro.observe(canvas);
+
+    resize();
+    initSparks();
+    draw();
+
+    // ===== Custom cursor =====
+    const cursor = document.getElementById("cursor");
+    const cursorDot = document.getElementById("cursorDot");
+    const isTouch = window.matchMedia && window.matchMedia("(pointer: coarse)").matches;
+
+    if (!isTouch) {
+      let cx = 0, cy = 0, tx = 0, ty = 0;
+      let raf = null;
+
+      function tick(){
+        // smooth follow
+        cx += (tx - cx) * 0.18;
+        cy += (ty - cy) * 0.18;
+        cursor.style.transform = `translate(${cx}px, ${cy}px) translate(-50%, -50%)`;
+        cursorDot.style.transform = `translate(${tx}px, ${ty}px) translate(-50%, -50%)`;
+        raf = requestAnimationFrame(tick);
+      }
+
+      window.addEventListener("mousemove", (e) => {
+        tx = e.clientX;
+        ty = e.clientY;
+        cursor.classList.add("is-visible");
+        cursorDot.classList.add("is-visible");
+        if (!raf) raf = requestAnimationFrame(tick);
+      }, { passive: true });
+
+      window.addEventListener("mouseleave", () => {
+        cursor.classList.remove("is-visible");
+        cursorDot.classList.remove("is-visible");
+      });
+
+      window.addEventListener("mousedown", () => cursor.classList.add("is-down"));
+      window.addEventListener("mouseup", () => cursor.classList.remove("is-down"));
+
+      // highlight on interactive elements
+      const interactiveSelector = "a, button, .btn, input, select, textarea";
+      document.addEventListener("mouseover", (e) => {
+        if (e.target && e.target.closest && e.target.closest(interactiveSelector)) {
+          cursor.classList.add("is-link");
+          cursorDot.classList.add("is-link");
+        }
+      });
+      document.addEventListener("mouseout", (e) => {
+        if (e.target && e.target.closest && e.target.closest(interactiveSelector)) {
+          cursor.classList.remove("is-link");
+          cursorDot.classList.remove("is-link");
+        }
+      });
+    }
+  </script>
+</body>
+</html>
